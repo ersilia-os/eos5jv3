@@ -1,0 +1,62 @@
+{
+  "eos_id": "eos5jv3",
+  "slug": "mycopermenet",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "regression",
+  "status": "extracted",
+  "caveat": "The model was trained in two steps, each on 1,138 of the authors' 1,422 rows. The file has the 1,324 rows that trained at least one. The model also learned from molecules without measurements, labelled by itself. A lower value means more permeable.",
+  "licence_note": "Licence values are copied from the October record and are under review.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "train_split",
+  "n_trained": 1324,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "mycomembrane_permeation",
+      "status": "extracted",
+      "file": "data/mycomembrane_permeation.csv",
+      "n_rows": 1324,
+      "label_type": "continuous",
+      "label_rule": "standardised residual of mycomembrane permeation in M. tuberculosis (no unit); lower = more permeable",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/SAGE-Lab-UMass/MycoPermeNet-v2-pub/blob/75edd6ba13010bfa5a58b956601a933244909f17/data/train_scaffold_split.csv",
+      "source_key": "columns Smiles and MTB Standardized Residuals",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.1038/s41564-026-02412-5",
+      "data_license_basis": "paper-license",
+      "evidence": "best_GNN_v2.pt and mlp_v2.pt in the Hub are the authors' files (same git blobs). script/mycoperme_best_model.py gives the two scaffold splits (seed 76 for the network, 179 for the final layers). The label mean and standard deviation saved for the final layers equal those of the rebuilt split.",
+      "note": "Standardised residual of mycomembrane permeation, as the authors recalculated it for version 2 of the model. Compounds measured more than once keep all their rows. 98 rows only chose the best model, and the authors' 136 test molecules are another set; neither is stored. The October file was the table of version 1 (1,430 rows).",
+      "confidence": "high"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "mlsmr-pseudo-labelled",
+      "status": "pointer",
+      "dataset_role": "fine-tuning",
+      "dataset": "Molecules from the NIH MLSMR library that the authors labelled with their own model during training",
+      "label_type": "continuous",
+      "label_origin": "predicted",
+      "negatives": "none",
+      "training_subset": "none",
+      "data_match": "none",
+      "reason_code": "public_dataset",
+      "reason": "The authors' README links the prepared set on Google Drive.",
+      "dataset_url": "https://github.com/SAGE-Lab-UMass/MycoPermeNet-v2-pub",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "script/mycoperme_best_model.py samples molecules from this library and adds them with predicted values",
+      "confidence": "medium",
+      "note": "The script adds molecules in 3 rounds, 1,000 per round by default (500 in the example of the README). The number used for the released weights is not stated."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
